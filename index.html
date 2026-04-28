@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Querci G&G — Idraulico, Climatizzazione e Solare Termico a Firenze</title>
+    <meta name="description" content="Querci G&G a Firenze: esperti in impianti idraulici, climatizzazione, caldaie e solare termico. Oltre 20 anni di esperienza con Gianpaolo e Gianluca.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1A2744; /* Blu scuro tecnico */
+            --accent: #E87C2A;  /* Arancione energia/calore */
+            --accent-hover: #d06d21;
+            --dark: #0D1423;
+            --white: #FFFFFF;
+            --gray-light: #F4F7F9;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--white);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 22px;
+            color: var(--primary);
+            text-decoration: none;
+            line-height: 1;
+        }
+        
+        .logo span { color: var(--accent); }
+
+        .btn-phone-nav {
+            background: var(--primary);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(26, 39, 68, 0.9), rgba(26, 39, 68, 0.8)), url('https://images.unsplash.com/photo-1581094288338-2314dddb7e8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0 80px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 9vw, 70px);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 35px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 32px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+            width: 100%;
+            max-width: 320px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        /* --- Stats --- */
+        .stats {
+            background: var(--gray-light);
+            padding: 40px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 32px;
+            color: var(--accent);
+        }
+
+        .stat-item span {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Services --- */
+        .section-padding {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: var(--radius);
+            transition: 0.3s;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--accent);
+        }
+
+        .service-icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        /* --- Why Choose Us --- */
+        .why-us {
+            background: var(--primary);
+            color: var(--white);
+            padding: 80px 0;
+        }
+
+        .why-us h2 { color: var(--accent); font-size: 48px; }
+
+        .why-list {
+            list-style: none;
+            margin-top: 40px;
+            display: grid;
+            gap: 25px;
+        }
+
+        .why-list li {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .why-list li .icon-check {
+            background: var(--accent);
+            color: var(--white);
+            min-width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* --- Gallery --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            background: #eee;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* --- Reviews --- */
+        .reviews-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 10px 0 30px;
+            scrollbar-width: none;
+        }
+
+        .review-card {
+            min-width: 300px;
+            background: var(--gray-light);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stars { color: var(--accent); margin-bottom: 12px; font-size: 18px; }
+
+        .review-text { font-style: italic; margin-bottom: 15px; font-size: 15px; color: var(--dark); }
+
+        .review-author { font-weight: bold; color: var(--primary); text-transform: uppercase; font-size: 13px; }
+
+        /* --- Contact & Hours --- */
+        .contact-grid { display: grid; gap: 40px; }
+
+        .contact-box {
+            background: var(--gray-light);
+            padding: 40px;
+            border-radius: var(--radius);
+        }
+
+        .contact-box h3 { color: var(--primary); margin-bottom: 20px; font-size: 28px; }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hours-list {
+            margin-top: 30px;
+            border-top: 1px solid #ccc;
+            padding-top: 30px;
+        }
+
+        .hour-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 350px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.5);
+            padding: 60px 0 120px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer strong { color: var(--white); font-family: 'Bebas Neue'; font-size: 20px; display: block; margin-bottom: 10px; }
+
+        /* --- Sticky Bar --- */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--white);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 12px;
+            gap: 12px;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+        }
+
+        .sticky-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .sticky-call { background: var(--primary); color: var(--white); }
+        .sticky-wa { background: #25D366; color: var(--white); }
+
+        /* --- Cookie Banner --- */
+        #cookie-banner {
+            position: fixed;
+            bottom: 95px; left: 20px; right: 20px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 13px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        #cookie-banner button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        /* --- Desktop adjustments --- */
+        @media (min-width: 768px) {
+            .services-grid { grid-template-columns: repeat(3, 1fr); }
+            .hero-btns { flex-direction: row; justify-content: center; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { gap: 60px; }
+            .stat-item strong { font-size: 48px; }
+            .hero h1 { font-size: 100px; }
+            .why-list { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <a href="#" class="logo">QUERCI <span>G&G</span></a>
+            <a href="tel:+393397232023" class="btn-phone-nav">CHIAMA SUBITO</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>TECNOLOGIA E COMFORT.</h1>
+            <p>Esperti in termoidraulica, climatizzazione a pompa di calore e solare termico a Firenze. Professionalità artigiana da oltre 20 anni.</p>
+            <div class="hero-btns">
+                <a href="tel:+393397232023" class="btn btn-primary">Richiedi Intervento</a>
+                <a href="https://wa.me/393397232023?text=Ciao,%20vorrei%20un%20preventivo" class="btn btn-secondary">Preventivo WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <strong>4.9 ⭐</strong>
+                <span>67 Recensioni Google</span>
+            </div>
+            <div class="stat-item">
+                <strong>20+</strong>
+                <span>Anni di Esperienza</span>
+            </div>
+            <div class="stat-item">
+                <strong>FIRENZE</strong>
+                <span>Interventi in Città</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="servizi">
+        <div class="container">
+            <div class="section-title">
+                <h2>I Nostri Servizi Specializzati</h2>
+                <p>Soluzioni all'avanguardia per l'efficienza energetica della tua casa.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🚿</span>
+                    <h3>Impianti Idraulici</h3>
+                    <p>Progettazione, installazione e riparazione di impianti idrici civili e industriali.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🛁</span>
+                    <h3>Ristrutturazione Bagni</h3>
+                    <p>Trasformazione completa del tuo bagno con soluzioni chiavi in mano in tempi rapidi.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">❄️</span>
+                    <h3>Climatizzazione</h3>
+                    <p>Sistemi a pompa di calore di ultima generazione per il massimo risparmio energetico.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">☀️</span>
+                    <h3>Solare Termico</h3>
+                    <p>Sfrutta l'energia del sole per produrre acqua calda sanitaria a costo zero.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🔥</span>
+                    <h3>Caldaie e Riscaldamento</h3>
+                    <p>Manutenzione e installazione caldaie a condensazione e sistemi radianti.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🆘</span>
+                    <h3>Pronto Intervento</h3>
+                    <p>Riparazioni urgenti per perdite, guasti e malfunzionamenti in tutta Firenze.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <div class="container">
+            <div class="section-title" style="text-align: left;">
+                <h2 style="color:var(--accent);">Perché Querci G&G</h2>
+                <p style="color:rgba(255,255,255,0.7);">La fiducia si costruisce con il lavoro fatto bene.</p>
+            </div>
+            <ul class="why-list">
+                <li><div class="icon-check">✓</div> <div><strong>I Fratelli Gianpaolo e Gianluca:</strong> Un rapporto diretto con i titolari per ogni lavoro.</div></li>
+                <li><div class="icon-check">✓</div> <div><strong>Esperienza Ventennale:</strong> Conosciamo ogni sfida tecnica del territorio fiorentino.</div></li>
+                <li><div class="icon-check">✓</div> <div><strong>Efficienza Energetica:</strong> Specializzati in pompe di calore e solare termico.</div></li>
+                <li><div class="icon-check">✓</div> <div><strong>Clienti Fidelizzati:</strong> Una reputazione solida costruita sul passaparola e sulla serietà.</div></li>
+                <li><div class="icon-check">✓</div> <div><strong>Pulizia e Ordine:</strong> Rispettiamo la tua casa lasciando l'ambiente di lavoro impeccabile.</div></li>
+                <li><div class="icon-check">✓</div> <div><strong>Supporto Post-Vendita:</strong> Non ti lasciamo mai solo dopo l'installazione.</div></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light" style="background:#f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>I Nostri Ultimi Lavori</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="foto1.jpg" alt="Bagno Ristrutturato" onerror="this.src='https://via.placeholder.com/600x450?text=Ristrutturazione+Bagno'"></div>
+                <div class="gallery-item"><img src="foto2.jpg" alt="Installazione Climatizzatore" onerror="this.src='https://via.placeholder.com/600x450?text=Pompa+di+Calore'"></div>
+                <div class="gallery-item"><img src="foto3.jpg" alt="Impianto Solare" onerror="this.src='https://via.placeholder.com/600x450?text=Solare+Termico'"></div>
+                <div class="gallery-item"><img src="foto4.jpg" alt="Centrale Termica" onerror="this.src='https://via.placeholder.com/600x450?text=Caldaia+Moderna'"></div>
+                <div class="gallery-item"><img src="foto5.jpg" alt="Dettaglio Idraulica" onerror="this.src='https://via.placeholder.com/600x450?text=Impianto+Idrico'"></div>
+                <div class="gallery-item"><img src="foto6.jpg" alt="Lavoro Firenze" onerror="this.src='https://via.placeholder.com/600x450?text=Intervento+Firenze'"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Recensioni Verificate</h2>
+            </div>
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Rifatto il bagno in 5 giorni. Professionalità, gentilezza e simpatia a portata di mano."</p>
+                    <p class="review-author">— Chiara B.</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Soluzioni semplici a problemi che sembrano complicati. Sinceri e professionali."</p>
+                    <p class="review-author">— Silvia S.</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Idraulici di fiducia da più di 20 anni. Pronti ad aiutare il cliente in ogni momento."</p>
+                    <p class="review-author">— Grazia G.</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Ristrutturato casa, il lavoro di idraulica è stato eccellente. Consigliatissimi."</p>
+                    <p class="review-author">— Massimiliano C.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="contatti" style="background:var(--gray-light);">
+        <div class="container contact-grid">
+            <div>
+                <div class="contact-box">
+                    <h3>Parla con Noi</h3>
+                    <div class="contact-info">
+                        <p>📍 Sede Operativa: Firenze</p>
+                        <p>📞 <a href="tel:+393397232023" style="color:inherit; font-weight: bold;">339 723 2023</a></p>
+                        <p>💬 <a href="https://wa.me/393397232023" style="color:inherit; font-weight: bold;">WhatsApp Gianpaolo & Gianluca</a></p>
+                    </div>
+                    
+                    <div class="hours-list">
+                        <div class="hour-row"><span>Lunedì - Venerdì</span> <strong>08:00 - 18:30</strong></div>
+                        <div class="hour-row"><span>Sabato</span> <strong>08:00 - 12:30</strong></div>
+                        <div class="hour-row"><span>Domenica</span> <strong>Chiuso (Emergenze attivo)</strong></div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46115.3644485122!2d11.218612!3d43.77995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a56240aa1bd41%3A0x700fd5ccbb606a2!2sFirenze%20FI!5e0!3m2!1sit!2sit!4v1714000000000!5m2!1sit!2sit" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <p style="margin-top: 15px; font-size: 14px; color: var(--primary);">Interveniamo tempestivamente in tutta Firenze e comuni limitrofi.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <strong>QUERCI G&G — FIRENZE</strong>
+            <p>Querci G&G di Querci Gianpaolo e Gianluca Snc</p>
+            <p>P.IVA: 05123450489 | Sede Legale: Firenze (FI)</p>
+            <p>© 2024 Tutti i diritti riservati. Artigianato Digitale by Visibilia.</p>
+        </div>
+    </footer>
+
+    <div class="sticky-bar">
+        <a href="tel:+393397232023" class="sticky-btn sticky-call">📞 CHIAMA</a>
+        <a href="https://wa.me/393397232023?text=Ciao,%20vorrei%20un%20preventivo" class="sticky-btn sticky-wa">💬 WHATSAPP</a>
+    </div>
+
+    <div id="cookie-banner">
+        <span>Utilizziamo cookie tecnici per migliorare la tua navigazione. Cliccando "Accetto" confermi di aver letto l'informativa GDPR.</span>
+        <button onclick="document.getElementById('cookie-banner').style.display='none'">ACCETTO</button>
+    </div>
+
+    <script>
+        if(localStorage.getItem('cookieSeenQuerci') === 'yes') {
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+        document.querySelector('#cookie-banner button').onclick = function() {
+            document.getElementById('cookie-banner').style.display = 'none';
+            localStorage.setItem('cookieSeenQuerci','yes');
+        };
+    </script>
+</body>
+</html>
